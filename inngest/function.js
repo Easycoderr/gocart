@@ -1,0 +1,52 @@
+import { prisma } from "@/lib/prisma";
+import { inngest } from "./client";
+
+export const syncUserCreation = inngest.createFunction(
+  {
+    id: "stnc-user-create",
+  },
+  { event: "clerk/user.created" },
+  async (event) => {
+    const { data } = event;
+    await prisma.user.create({
+      data: {
+        id: data.id,
+        email: data.email_addresses[0].email_address,
+        name: `${data.first_name} ${data.last_name}`,
+        image: data.image_url,
+      },
+    });
+  },
+);
+
+export const syncUserUpdation = inngest.updateFunction(
+  {
+    id: "stnc-user-update",
+  },
+  { event: "clerk/user.updated" },
+  async (event) => {
+    const { data } = event;
+    await prisma.user.update({
+      where: { id: data.id },
+      data: {
+        id: data.id,
+        email: data.email_addresses[0].email_address,
+        name: `${data.first_name} ${data.last_name}`,
+        image: data.image_url,
+      },
+    });
+  },
+);
+
+export const syncUserDeletion = inngest.deleteFunction(
+  {
+    id: "stnc-user-delete",
+  },
+  { event: "clerk/user.deleted" },
+  async (event) => {
+    const { data } = event;
+    await prisma.user.delete({
+      where: { id: data.id },
+    });
+  },
+);
