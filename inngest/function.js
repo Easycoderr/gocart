@@ -4,9 +4,10 @@ import { inngest } from "./client";
 export const syncUserCreation = inngest.createFunction(
   {
     id: "stnc-user-create",
+    triggers: { event: "clerk/user.created" },
   },
-  { event: "clerk/user.created" },
-  async ({ event }) => {
+
+  async ({ event, step }) => {
     const { data } = event;
     await prisma.user.create({
       data: {
@@ -22,9 +23,10 @@ export const syncUserCreation = inngest.createFunction(
 export const syncUserUpdation = inngest.updateFunction(
   {
     id: "stnc-user-update",
+    triggers: { event: "clerk/user.updated" },
   },
-  { event: "clerk/user.updated" },
-  async ({ event }) => {
+
+  async ({ event, step }) => {
     const { data } = event;
     await prisma.user.update({
       where: { id: data.id },
@@ -41,8 +43,9 @@ export const syncUserUpdation = inngest.updateFunction(
 export const syncUserDeletion = inngest.deleteFunction(
   {
     id: "stnc-user-delete",
+    triggers: { event: "clerk/user.deleted" },
   },
-  { event: "clerk/user.deleted" },
+
   async ({ event }) => {
     const { data } = event;
     await prisma.user.delete({
