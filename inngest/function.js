@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import prismaConfig from "@/prisma.config";
 import { inngest } from "./client";
 
 export const syncUserCreation = inngest.createFunction(
@@ -9,7 +9,7 @@ export const syncUserCreation = inngest.createFunction(
 
   async ({ event, step }) => {
     const { data } = event;
-    await prisma.user.create({
+    await prismaConfig.user.create({
       data: {
         id: data.id,
         email: data.email_addresses[0].email_address,
