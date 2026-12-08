@@ -20,7 +20,7 @@ export const syncUserCreation = inngest.createFunction(
   },
 );
 
-export const syncUserUpdation = inngest.updateFunction(
+export const syncUserUpdation = inngest.createFunction(
   {
     id: "stnc-user-update",
     triggers: { event: "clerk/user.updated" },
@@ -40,7 +40,7 @@ export const syncUserUpdation = inngest.updateFunction(
   },
 );
 
-export const syncUserDeletion = inngest.deleteFunction(
+export const syncUserDeletion = inngest.createFunction(
   {
     id: "stnc-user-delete",
     triggers: { event: "clerk/user.deleted" },
